@@ -6,12 +6,12 @@
   <p><strong>A reusable macOS toolkit for opening official COV cover search and embedding high-res artwork directly into audio files.</strong></p>
 
   <p>
-    <a href="https://apple.com/macos"><img src="https://img.shields.io/badge/macOS-1e1e1e?style=for-the-badge&logo=apple&logoColor=01acd7" alt="macOS"></a>
-    <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.12-1e1e1e?style=for-the-badge&logo=python&logoColor=01acd7" alt="Python 3.12"></a>
-    <a href="https://covers.musichoarders.xyz/"><img src="https://img.shields.io/badge/executable-COVIT-1e1e1e?style=for-the-badge&logo=codecrafters&logoColor=01acd7" alt="COVIT"></a>
-    <a href="https://github.com/beetbox/mutagen"><img src="https://img.shields.io/badge/tagging-mutagen-1e1e1e?style=for-the-badge&logo=pypi&logoColor=01acd7" alt="Mutagen"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-WTFPL-1e1e1e?style=for-the-badge&logo=opensourceinitiative&logoColor=01acd7" alt="License: WTFPL"></a>
-  </p>
+    <a href="https://apple.com/macos"><img src="https://img.shields.io/badge/OS-macOS-1e1e1e?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"></a>
+    <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.12-1e1e1e?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12"></a>
+    <a href="https://covers.musichoarders.xyz/"><img src="https://img.shields.io/badge/executable-COVIT-1e1e1e?style=for-the-badge&logo=codecrafters&logoColor=white" alt="COVIT"></a>
+    <a href="https://github.com/beetbox/mutagen"><img src="https://img.shields.io/badge/tagging-mutagen-1e1e1e?style=for-the-badge&logo=pypi&logoColor=white" alt="Mutagen"></a>
+  <a href="https://deathrashed.short.gy/wEOeRM"><img src="https://custom-icon-badges.demolab.com/badge/Licence-wtfpl-1e1e1e?style=for-the-badge&logo=wtfpl-logo-white&logoColor=01acd7" alt="WTFPL 2 License"></a>
+</p>
 
   <p>
     <a href="#quick-start">Quick Start</a> |
@@ -203,3 +203,14 @@ cov-log follow
 
 This project is licensed under the [WTFPL Version 2](LICENSE) (Do What The Fuck You Want To Public License).
 
+## <a href="https://www.wtfpl.net/"><img src="https://deathrashed.short.gy/t8mwFF" height="20"></a> License
+
+<div align="center">
+
+[**𝗗𝗢 𝗪𝗛𝗔𝗧 𝗧𝗛𝗘 𝗙𝗨𝗖𝗞 𝗬𝗢𝗨 𝗪𝗔𝗡𝗧 𝗧𝗢 𝗣𝗨𝗕𝗟𝗜𝗖 𝗟𝗜𝗖𝗘𝗡𝗦𝗘**](https://www.wtfpl.net/)
+
+<a href="https://deathrashed.short.gy/wEOeRM"><img src="https://deathrashed.short.gy/mkqomG" alt="WTFPL Badge" width="180"></a>
+
+**𝗖𝗢𝗣𝗬𝗥𝗜𝗚𝗛𝗧 © 𝟮𝟬𝟮𝟲 𝗗𝗘𝗔𝗧𝗛𝗥𝗔𝗦𝗛𝗘𝗗**
+
+</div>
