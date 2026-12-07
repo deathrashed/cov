@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="774" viewBox="0 0 1740 774" role="img" aria-labelledby="title desc">
+  <title id="title">Cov album picker annotation layer</title>
+  <desc id="desc">Callouts point to the typed search, the active Needs Cover filter, and the selected album's artwork status.</desc>
+  <!-- The original 1740 × 624 VHS capture sits at y=150. -->
+  <path d="M0 0h1740v150H0z" fill="#101319"/>
+  <g fill="#1e2a3a" stroke="#334155" stroke-width="2">
+    <rect x="30" y="26" width="453" height="76" rx="12"/>
+    <rect x="531" y="26" width="545" height="76" rx="12"/>
+    <rect x="1160" y="26" width="550" height="76" rx="12"/>
+  </g>
+  <g fill="#e8eaf0" font-family="system-ui, sans-serif" font-size="40" font-weight="650">
+    <text x="56" y="77">Artist or album search</text>
+    <text x="557" y="77">Needs Cover filter</text>
+    <text x="1186" y="77">Selected album status</text>
+  </g>
+  <g fill="none" stroke="#5bd8f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 102v113m-7-7 7 7 7-7"/>
+    <path d="M572 102v188H472m7-7-7 7 7 7"/>
+    <path d="M1520 102v282H1340m7-7-7 7 7 7"/>
+  </g>
+</svg>
