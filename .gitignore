@@ -9,4 +9,11 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-docs/plans/
+/target
+/covit/target/
+/bin/cov
+# Binary crate: lockfile must be committed (overrides global gitignore)
+!Cargo.lock
+
+# Keep unpublished design drafts local.
+/docs/plans/

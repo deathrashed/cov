@@ -14,5 +14,5 @@ tell application "Swinsian"
 	set trackPath to path of targetTrack as text
 end tell
 
-set launcher to (do shell script "which cov-open-embed || echo ~/.local/bin/cov-open-embed")
-return do shell script quoted form of launcher & " " & quoted form of trackPath
+set covHome to (POSIX path of (path to home folder)) & ".local/bin/cov"
+return do shell script quoted form of covHome & " open --embed " & quoted form of trackPath
