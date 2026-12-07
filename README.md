@@ -26,7 +26,7 @@
 
 ## <a id="quick-start"></a><img src="https://api.iconify.design/mdi:rocket-launch-outline.svg?color=%2301acd7" height="22"> Quick Start
 
-The toolkit uses the official [COVIT process launcher](https://covers.musichoarders.xyz/) (typically installed at `~/.local/bin/covit`). It never calls COV's internal API directly and always leaves final cover selection to the interactive browser banner.
+`cov open` launches the interactive [COV website](https://covers.musichoarders.xyz/) through the picker configured in `covit_path`. It defaults to `~/.local/bin/covit`. You can use the official executable or build the [Rust replacement in `covit/`](covit/README.md). The toolkit and the picker are separate binaries.
 
 1. **Install the Rust binary into `~/.local/bin`:**
 
@@ -42,7 +42,28 @@ The toolkit uses the official [COVIT process launcher](https://covers.musichoard
     ```
 
 > [!NOTE]
-> Requirements: Rust toolchain (`cargo`), `~/.local/bin/covit`, and a default macOS browser.
+> The installer builds `cov`, not `covit-rs`. Interactive selection needs a picker and a default macOS browser.
+
+### Build `covit-rs` and fill missing covers
+
+From the repository root, build the standalone crate and install it under a distinct name so the official `covit` remains untouched:
+
+```sh
+cargo build --manifest-path covit/Cargo.toml --release --locked
+mkdir -p ~/.local/bin
+install -m 755 covit/target/release/covit ~/.local/bin/covit-rs
+```
+
+Pass an album, artist, or library folder directly. The preview only scans filenames; the second command fetches and saves missing covers from providers without opening COV.
+
+```sh
+covit-rs "/path/to/music" --dry-run
+covit-rs "/path/to/music"
+```
+
+Folder mode skips existing `cover`, `front`, or `folder` images (JPG/JPEG, PNG, WebP; case-insensitive) and saves one cover per album, including albums split into `CD1`/`CD2` or `Disc 1`/`Disc 2`. Matching is strict by default. Add `--best-effort` to allow alternate editions; it does not enable overwriting.
+
+To use this picker with `cov open`, Finder, and Swinsian, set the top-level `covit_path` in `~/Library/Application Support/xyz.musichoarders.cov/config.toml` to the **absolute path** printed by `command -v covit-rs`. Run `cov doctor` to verify the configured path. These toolkit commands still use the interactive picker; call `covit-rs FOLDER` directly for unattended fetching.
 
 ---
 
@@ -79,6 +100,7 @@ cov/
 ├── install.sh                 # Cargo build + symlink installer for ~/.local/bin
 ├── Cargo.toml                 # Rust package manifest
 ├── Cargo.lock                 # Locked dependency graph
+├── covit/                     # Standalone artwork CLI; install as covit-rs
 ├── pyproject.toml             # Legacy Python metadata (kept for reference)
 ├── assets/                    # Project icons & branding assets
 │   └── icon.png
