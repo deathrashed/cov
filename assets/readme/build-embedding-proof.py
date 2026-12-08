@@ -55,11 +55,18 @@ def capture():
 def main():
     before, picture, thumbnail = capture()
     dimensions = f'{picture["width"]} × {picture["height"]}'
+    # The Ioskeley Mono outlines have a 60-unit advance. Start left of the right edge.
+    dimension_glyphs = "".join(
+        f'<use href="#io500-{ord(character):x}" x="{60 * (index - len(dimensions))}"/>'
+        for index, character in enumerate(dimensions)
+        if character != " "
+    )
     kind = html.escape(picture["tags"]["comment"])
     description = f"ffprobe found {len(before)} attached pictures before cov embed and one {dimensions} {kind} picture afterward."
     layout = Template((MEDIA / "embedding-proof-layout.svg").read_text(encoding="utf-8"))
     svg = layout.substitute(
-        description=description, dimensions=dimensions, kind=kind, thumbnail=thumbnail,
+        description=description, dimensions=dimensions, dimension_glyphs=dimension_glyphs,
+        thumbnail=thumbnail,
     )
     (MEDIA / "embedding-proof.svg").write_text(svg, encoding="utf-8")
     print(description)

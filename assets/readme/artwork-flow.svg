@@ -1,173 +1,234 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="310" viewBox="0 0 920 310" role="img" aria-label="Choose artwork in COV with cov open, or use covit-rs to find missing covers from providers. The interactive route can also write tags. Folder dry-run stops after the local scan.">
-  <title>Artwork routing</title>
-  <desc>The browser route pauses for a choice before saving. The provider route pauses for a match. A separate dry-run trace ends at the local preview, before a write.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="270" viewBox="0 0 920 270" role="img" aria-labelledby="title desc">
+  <title id="title">Artwork routes</title>
+  <desc id="desc">The browser route waits for your choice and can optionally write tags. The provider route checks matches. Both can save a cover file beside the album. Folder dry-run stops at the local preview.</desc>
   <defs>
-    <pattern id="registration" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#223340"/>
+    <clipPath id="trim">
+      <rect x="1" y="1" width="918" height="268" rx="13"/>
+    </clipPath>
+    <pattern id="registration" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".7" fill="#456276"/>
     </pattern>
-    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M1 1l4 2.5L1 6" fill="none" stroke="#79bacb" stroke-width="1.1"/>
+    <marker id="arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="m1 1 5 3L1 7" fill="none" stroke="#83b1c3" stroke-width="1"/>
     </marker>
-    <g id="sleeve">
-      <circle cx="33" cy="17" r="16" fill="#152633" stroke="#436273"/>
-      <path d="M29 7a11 11 0 1 1 0 20m2-17a7 7 0 1 1 0 14" fill="none" stroke="#375567"/>
-      <circle cx="33" cy="17" r="3" fill="#5bd8f5"/>
-      <rect width="31" height="34" rx="3" fill="#193543" stroke="#5bd8f5"/>
-      <path d="m3 28 8-12 5 6 5-8 7 14H3z" fill="#2895ad"/>
-      <circle cx="22" cy="9" r="3" fill="#adf0fb"/>
-    </g>
+    <!-- Ioskeley Mono label outlines. Label text is retained in aria-label. -->
+    <path id="i2d" d="m8 30v8h44v-8z"/>
+    <path id="i41" d="m6 0l18 69h12l18-69h-10l-4 18h-20l-4-18zm32 26l-8 31-8-31z"/>
+    <path id="i42" d="m29 0h-21v69l29-1 8-4 4-7v-13l-8-8 10-8 2-8-1-8-9-9-14-3zm-11 40l18 1 3 4 1 5-1 6-3 3-18 2zm0-32l19 2 5 3 2 7-2 6-5 4-19 2z"/>
+    <path id="i43" d="m30-1l-9 1-8 4-4 5-1 6 1 45 8 7 13 3 11-2 11-4v-13h-9v8l-8 2h-12l-5-5-1-41 2-4 7-3h11l6 2v8h9v-13l-11-4-11-2z"/>
+    <path id="i44" d="m35 0h-27v69l32-1 8-3 3-6 1-48-6-8-11-3zm0 8l6 3 2 6-1 38-2 4-5 2h-17v-53z"/>
+    <path id="i45" d="m9 0v69h43v-8h-33v-21h26v-8h-26v-24h33v-8z"/>
+    <path id="i46" d="m13 0v69h39v-8h-30v-21h23v-8h-23v-32z"/>
+    <path id="i48" d="m8 0v69h10v-29h24v29h10v-69h-10v31h-24v-31z"/>
+    <path id="i49" d="m10 0v8h15v53h-15v8h40v-8h-15v-53h15v-8z"/>
+    <path id="i4b" d="m42 0l-22 30v-30h-10v69h10v-30l22 30h11l-25-35 25-34z"/>
+    <path id="i4c" d="m13 0v69h9v-61h30v-8z"/>
+    <path id="i4d" d="m6 0v69h12l12-37 12 37h12v-69h-9l1 57-12-36h-8l-12 36 1-57z"/>
+    <path id="i4f" d="m30-1l-10 1-7 4-4 5-1 6 1 45 7 7 14 3 10-1 7-3 4-6 1-6-1-45-7-7-14-3zm0 9l9 2 4 5-1 41-4 4-8 1-9-2-4-5 1-41 4-4 8-1z"/>
+    <path id="i50" d="m11 0v69l28-1 8-4 4-5 2-8-1-10-3-7-7-5-22-2v-27zm21 36l9 3 3 9-3 9-9 4h-12v-25z"/>
+    <path id="i52" d="m53 0h-9l-4 22-3 4-4 1h-15v-27h-10v69l30-1 6-2 5-5 3-9v-11l-4-7-6-4 8-9 3-21zm-21 36l8 3 3 9-3 10-8 3h-14v-25z"/>
+    <path id="i53" d="m30-1l-9 1-8 4-4 7-1 7h9l3-7 8-3 9 1 5 5v6l-2 4-23 12-8 12v9l4 7 7 4 10 2 9-1 7-4 5-7 1-7h-10l-4 8-10 2-8-4-1-9 5-6 22-11 5-6 1-8-2-8-4-5-7-4-9-1z"/>
+    <path id="i54" d="m25 0v61h-17v8h44v-8h-17v-61z"/>
+    <path id="i56" d="m36 0h-12l-18 69h10l14-57 14 57h10z"/>
+    <path id="i57" d="m15 0l-11 69h9l6-51 7 51h8l7-51 6 51h9l-11-69h-8l-7 53-7-53z"/>
+    <path id="i61" d="m26-1l-10 2-6 5-2 7 1 8 4 5 8 4 21 1v9l-5 4h-10l-7-2-2-5h-10l1 4 4 7 7 4 11 1 10-2 7-4 3-5 1-42h-10v7l-6-6-10-2zm4 9h7l4 3 1 12-15-1-8-3-2-4 2-4 11-3z"/>
+    <path id="i62" d="m34-1l-9 2-7 6v-7h-10v74h10v-29l7 6 10 2 10-3 6-7v-34l-6-7-11-3zm-4 9l9 1 4 6-1 23-2 4-7 2-11-1-4-6 1-24 3-4 8-1z"/>
+    <path id="i63" d="m30-1l-10 1-7 4-4 5-1 7v21l2 7 8 7 12 2 11-2 11-4v-13h-9v8l-8 2h-11l-6-5-1-24 4-5 6-2 11 1 5 1v8h9v-13l-11-4-11-2z"/>
+    <path id="i64" d="m26-1l-11 3-6 7v34l6 7 10 3 10-2 7-6v29h10v-74h-10v7l-7-6-9-2zm4 9l8 1 4 6v23l-3 4-7 2-10-1-5-6 1-24 4-4 8-1z"/>
+    <path id="i65" d="m30-1l-13 2-8 7-1 7v22l2 8 5 4 8 3 10 1 10-3 7-5 2-7v-16h-35l1-10 5-4h8l8 1 4 6h9v-2l-2-6-4-4-16-4zm13 31l-2 11-11 3-11-3-2-11z"/>
+    <path id="i66" d="m32 0h-9v44h-15v8h15l1 13 7 7 21 2v-8l-16-1-4-8v-5h20v-8h-20z"/>
+    <path id="i67" d="m30-23l-16 4-4 5-2 6h10l2-4 5-2 12 1 5 5v15l-5-5-8-3-10 1-7 4-4 9v29l5 7 7 3h14l8-7v7h10l-1-63-7-9-14-3zm0 31l8 1 4 6v23l-3 4-7 2-10-1-5-6 1-24 4-4 8-1z"/>
+    <path id="i68" d="m8 0v74h10v-29l8 6 12 1 9-4 4-8 1-40h-10v38l-4 5-8 1-8-1-4-5v-38z"/>
+    <path id="i69" d="m10 0v8h16v36h-14v8h24v-44h14v-8zm14 62v12h13v-12z"/>
+    <path id="i6b" d="m10 0v74h10v-43l20 21h13l-26-26 26-26h-13l-20 21v-21z"/>
+    <path id="i6c" d="m10 0v8h16v58h-14v8h24v-66h14v-8z"/>
+    <path id="i6d" d="m6 0v52h9v-4l4 4 7 1 4-2 4-4 5 5 11-1 4-9v-42h-9v42l-5 3-6-3v-42h-8l-1 43-4 2-6-2v-43z"/>
+    <path id="i6e" d="m8 0v52h10v-7l4 4 6 3 15-1 5-4 3-7 1-40h-10v38l-4 5-8 1-8-1-4-5v-38z"/>
+    <path id="i6f" d="m30-1l-10 1-7 4-4 5-1 7v22l2 7 8 6 12 2 10-1 7-4 4-5 1-7v-22l-2-7-8-6-12-2zm0 9l9 1 4 6-1 23-2 4-7 2-11-1-5-6 1-24 4-4 8-1z"/>
+    <path id="i70" d="m8-22v74h10v-7l9 7h15l7-5 3-6v-31l-6-7-9-4-12 2-7 6v-29zm22 30l9 1 4 6-1 23-2 4-7 2-11-1-4-6 1-24 3-4 8-1z"/>
+    <path id="i72" d="m15 0v52h10v-14l10 11 16 4v-9l-16-3-9-8-1-33z"/>
+    <path id="i73" d="m30-1l-16 4-4 5-2 6h10l2-4 7-2h9l5 4 1 3-3 3-21 8-8 9v8l4 5 8 4 9 1 15-4 4-5 1-6h-9l-4 5-10 1-8-2-1-6 4-4 23-8 4-4 2-6-2-6-5-5-15-4z"/>
+    <path id="i74" d="m52 0h-18l-8 4-6 10v30h-15v8h15v16h10v-16h22v-8h-22l1-32 5-3 16-1z"/>
+    <path id="i75" d="m26-1l-10 2-6 8-2 43h10v-38l4-5 8-1 8 1 4 5v38h10v-52h-10v7l-6-6-10-2z"/>
+    <path id="i76" d="m24 0l-18 52h10l14-42 14 42h10l-18-52z"/>
+    <path id="i77" d="m15 0l-11 52h9l6-39 7 39h8l7-39 6 39h9l-11-52h-8l-7 40-7-40z"/>
+    <path id="i79" d="m17-22l8 22-18 52h10l13-41 13 41h10l-26-74z"/>
   </defs>
   <style>
-    /* Shared clock: browser selection, provider match, then a separate dry run. */
-    .motion {
-      opacity: 0;
-      animation-duration: 12s;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
+    .motion { opacity: 0; animation: 12s linear infinite; }
     .browser-packet { animation-name: browser-trip; }
     .provider-packet { animation-name: provider-trip; }
     .preview-packet { animation-name: preview-trip; }
-    .browser-wait { animation-name: choice-cue; }
-    .provider-wait { animation-name: match-cue; }
-    .browser-saved { animation-name: browser-saved-cue; }
-    .provider-saved { animation-name: provider-saved-cue; }
-    .tag-write { animation-name: tag-cue; }
-    .preview-stop { animation-name: preview-cue; }
-
+    .browser-wait { animation-name: choice; }
+    .provider-wait { animation-name: match; }
+    .saved-cover { animation-name: saved; }
+    .tag-write { animation-name: tag; }
+    .preview-stop { animation-name: stop; }
     @keyframes browser-trip {
-      0%, 3% { transform: translate(224px, 125px); opacity: 0; }
-      4% { transform: translate(224px, 125px); opacity: 1; }
-      12%, 26% { transform: translate(392px, 125px); opacity: 1; }
-      34% { transform: translate(603px, 125px); opacity: 1; }
-      41%, 44% { transform: translate(745px, 125px); opacity: 1; }
-      48% { transform: translate(871px, 125px); opacity: 1; }
-      50%, 100% { transform: translate(871px, 125px); opacity: 0; }
+      0%, 3% { transform: translate(226px, 109px); opacity: 0; }
+      4% { transform: translate(226px, 109px); opacity: 1; }
+      12%, 26% { transform: translate(383px, 109px); opacity: 1; }
+      34% { transform: translate(570px, 109px); opacity: 1; }
+      38% { transform: translate(744px, 109px); opacity: 1; }
+      41% { transform: translate(744px, 145px); opacity: 1; }
+      43% { transform: translate(760px, 145px); opacity: 1; }
+      47%, 100% { transform: translate(760px, 145px); opacity: 0; }
     }
     @keyframes provider-trip {
-      0%, 51% { transform: translate(224px, 228px); opacity: 0; }
-      52% { transform: translate(224px, 228px); opacity: 1; }
-      59%, 65% { transform: translate(392px, 228px); opacity: 1; }
-      72% { transform: translate(603px, 228px); opacity: 1; }
-      77% { transform: translate(745px, 228px); opacity: 1; }
-      81%, 100% { transform: translate(745px, 228px); opacity: 0; }
+      0%, 51% { transform: translate(226px, 192px); opacity: 0; }
+      52% { transform: translate(226px, 192px); opacity: 1; }
+      59%, 65% { transform: translate(383px, 192px); opacity: 1; }
+      72% { transform: translate(570px, 192px); opacity: 1; }
+      75% { transform: translate(744px, 192px); opacity: 1; }
+      78% { transform: translate(744px, 145px); opacity: 1; }
+      80% { transform: translate(760px, 145px); opacity: 1; }
+      82%, 100% { transform: translate(760px, 145px); opacity: 0; }
     }
     @keyframes preview-trip {
-      0%, 82% { transform: translate(224px, 228px); opacity: 0; }
-      83% { transform: translate(224px, 228px); opacity: 1; }
-      85% { transform: translate(212px, 228px); opacity: 1; }
-      89% { transform: translate(212px, 276px); opacity: 1; }
-      93%, 96% { transform: translate(259px, 276px); opacity: 1; }
-      99%, 100% { transform: translate(259px, 276px); opacity: 0; }
+      0%, 82% { transform: translate(226px, 192px); opacity: 0; }
+      83% { transform: translate(226px, 192px); opacity: 1; }
+      85% { transform: translate(209px, 192px); opacity: 1; }
+      89% { transform: translate(209px, 233px); opacity: 1; }
+      93%, 96% { transform: translate(253px, 233px); opacity: 1; }
+      99%, 100% { transform: translate(253px, 233px); opacity: 0; }
     }
-
-    @keyframes choice-cue {
+    @keyframes choice {
       0%, 11%, 27%, 100% { opacity: 0; }
       13%, 20%, 25% { opacity: .85; }
       17%, 23% { opacity: .38; }
     }
-    @keyframes match-cue {
-      0%, 58%, 67%, 100% { opacity: 0; }
-      60%, 65% { opacity: .85; }
-    }
-    @keyframes browser-saved-cue {
-      0%, 40%, 48%, 100% { opacity: 0; }
-      42%, 45% { opacity: .9; }
-    }
-    @keyframes provider-saved-cue {
-      0%, 76%, 82%, 100% { opacity: 0; }
-      78%, 80% { opacity: .9; }
-    }
-    @keyframes tag-cue {
-      0%, 47%, 52%, 100% { opacity: 0; }
-      49% { opacity: .9; }
-    }
-    @keyframes preview-cue {
-      0%, 92%, 100% { opacity: 0; }
-      94%, 97% { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .motion { display: none; animation: none; }
-    }
+    @keyframes match { 0%, 58%, 67%, 100% { opacity: 0; } 60%, 65% { opacity: .85; } }
+    @keyframes saved { 0%, 42%, 50%, 79%, 85%, 100% { opacity: 0; } 45%, 48%, 81%, 83% { opacity: .9; } }
+    @keyframes tag { 0%, 46%, 52%, 100% { opacity: 0; } 49% { opacity: .9; } }
+    @keyframes stop { 0%, 92%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; animation: none; } }
   </style>
-
-  <rect x="1" y="1" width="918" height="308" rx="18" fill="#101319" stroke="#334155" stroke-width="2"/>
-  <path d="M210 73h674v212H210z" fill="url(#registration)" opacity=".7"/>
-  <path d="M35 66h850M35 177h850M195 80v190" stroke="#334155"/>
-  <path d="M35 66h42" stroke="#5bd8f5" stroke-width="2"/>
-
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-    <text x="35" y="45" fill="#e8eaf0" font-size="25" font-weight="700" letter-spacing="-.4">Artwork routing</text>
-    <g fill="#e8eaf0" font-size="18" font-weight="600">
-      <text x="224" y="110">Album path</text>
-      <text x="392" y="110">Choose in COV</text>
-      <text x="603" y="110">Save cover</text>
-      <text x="224" y="213">Scan folders</text>
-      <text x="392" y="213">Match providers</text>
-      <text x="603" y="213">Save cover</text>
+  <g clip-path="url(#trim)">
+    <rect width="920" height="270" fill="#101319"/>
+    <path d="M724 0h196v270H724z" fill="#172632"/>
+    <path d="M200 54h724v196H200zM724 0h196v54H724zM724 250h196v20H724z" fill="url(#registration)" opacity=".25"/>
+    <path d="M724 0v270m3-270v270M200 63v170" fill="none" stroke="#3b5262" stroke-width=".8"/>
+    <path d="M34 54h665m-665 96h665m-665 99h665" fill="none" stroke="#3b5262"/>
+    <path d="M34 54h38" fill="none" stroke="#5bd8f5" stroke-width="1.5"/>
+    <g aria-label="Artwork routes" fill="#dbe8f0" transform="translate(34 38) scale(0.22 -0.22)">
+      <use href="#i41"/><use href="#i72" x="60"/><use href="#i74" x="120"/><use href="#i77" x="180"/><use href="#i6f" x="240"/><use href="#i72" x="300"/><use href="#i6b" x="360"/><use href="#i72" x="480"/><use href="#i6f" x="540"/><use href="#i75" x="600"/><use href="#i74" x="660"/><use href="#i65" x="720"/><use href="#i73" x="780"/>
     </g>
-    <g fill="#9fb3c2" font-size="14">
-      <text x="224" y="151">File or album folder</text>
-      <text x="392" y="151">Waits for your choice</text>
-      <text x="603" y="151">Beside the album</text>
-      <text x="224" y="254">Find missing sidecars</text>
-      <text x="392" y="254">Check release matches</text>
-      <text x="603" y="254">Beside the album</text>
-      <text x="367" y="282">Local preview ends here</text>
+    <g fill="#a2b7c5" font-size="11" letter-spacing="1">
+      <g aria-label="BROWSER PICKER" transform="translate(34 89) scale(0.11 -0.11)">
+        <use href="#i42"/><use href="#i52" x="69.091"/><use href="#i4f" x="138.182"/><use href="#i57" x="207.273"/><use href="#i53" x="276.364"/><use href="#i45" x="345.455"/><use href="#i52" x="414.545"/><use href="#i50" x="552.727"/><use href="#i49" x="621.818"/><use href="#i43" x="690.909"/><use href="#i4b" x="760"/><use href="#i45" x="829.091"/><use href="#i52" x="898.182"/>
+      </g>
+      <g aria-label="PROVIDER FETCH" transform="translate(34 172) scale(0.11 -0.11)">
+        <use href="#i50"/><use href="#i52" x="69.091"/><use href="#i4f" x="138.182"/><use href="#i56" x="207.273"/><use href="#i49" x="276.364"/><use href="#i44" x="345.455"/><use href="#i45" x="414.545"/><use href="#i52" x="483.636"/><use href="#i46" x="621.818"/><use href="#i45" x="690.909"/><use href="#i54" x="760"/><use href="#i43" x="829.091"/><use href="#i48" x="898.182"/>
+      </g>
+      <g aria-label="SAVED COVER" transform="translate(756 38) scale(0.11 -0.11)">
+        <use href="#i53"/><use href="#i41" x="69.091"/><use href="#i56" x="138.182"/><use href="#i45" x="207.273"/><use href="#i44" x="276.364"/><use href="#i43" x="414.545"/><use href="#i4f" x="483.636"/><use href="#i56" x="552.727"/><use href="#i45" x="621.818"/><use href="#i52" x="690.909"/>
+      </g>
+    </g>
+    <g fill="#7bdaef" font-size="15">
+      <g aria-label="cov open" transform="translate(34 114) scale(0.15 -0.15)">
+        <use href="#i63"/><use href="#i6f" x="60"/><use href="#i76" x="120"/><use href="#i6f" x="240"/><use href="#i70" x="300"/><use href="#i65" x="360"/><use href="#i6e" x="420"/>
+      </g>
+      <g aria-label="covit-rs FOLDER" transform="translate(34 197) scale(0.15 -0.15)">
+        <use href="#i63"/><use href="#i6f" x="60"/><use href="#i76" x="120"/><use href="#i69" x="180"/><use href="#i74" x="240"/><use href="#i2d" x="300"/><use href="#i72" x="360"/><use href="#i73" x="420"/><use href="#i46" x="540"/><use href="#i4f" x="600"/><use href="#i4c" x="660"/><use href="#i44" x="720"/><use href="#i45" x="780"/><use href="#i52" x="840"/>
+      </g>
+    </g>
+    <g fill="#dbe8f0" font-size="16">
+      <g aria-label="Album path" transform="translate(226 95) scale(0.16 -0.16)">
+        <use href="#i41"/><use href="#i6c" x="60"/><use href="#i62" x="120"/><use href="#i75" x="180"/><use href="#i6d" x="240"/><use href="#i70" x="360"/><use href="#i61" x="420"/><use href="#i74" x="480"/><use href="#i68" x="540"/>
+      </g>
+      <g aria-label="Choose in COV" transform="translate(383 95) scale(0.16 -0.16)">
+        <use href="#i43"/><use href="#i68" x="60"/><use href="#i6f" x="120"/><use href="#i6f" x="180"/><use href="#i73" x="240"/><use href="#i65" x="300"/><use href="#i69" x="420"/><use href="#i6e" x="480"/><use href="#i43" x="600"/><use href="#i4f" x="660"/><use href="#i56" x="720"/>
+      </g>
+      <g aria-label="Save sidecar" transform="translate(570 95) scale(0.16 -0.16)">
+        <use href="#i53"/><use href="#i61" x="60"/><use href="#i76" x="120"/><use href="#i65" x="180"/><use href="#i73" x="300"/><use href="#i69" x="360"/><use href="#i64" x="420"/><use href="#i65" x="480"/><use href="#i63" x="540"/><use href="#i61" x="600"/><use href="#i72" x="660"/>
+      </g>
+      <g aria-label="Scan folders" transform="translate(226 178) scale(0.16 -0.16)">
+        <use href="#i53"/><use href="#i63" x="60"/><use href="#i61" x="120"/><use href="#i6e" x="180"/><use href="#i66" x="300"/><use href="#i6f" x="360"/><use href="#i6c" x="420"/><use href="#i64" x="480"/><use href="#i65" x="540"/><use href="#i72" x="600"/><use href="#i73" x="660"/>
+      </g>
+      <g aria-label="Match providers" transform="translate(383 178) scale(0.16 -0.16)">
+        <use href="#i4d"/><use href="#i61" x="60"/><use href="#i74" x="120"/><use href="#i63" x="180"/><use href="#i68" x="240"/><use href="#i70" x="360"/><use href="#i72" x="420"/><use href="#i6f" x="480"/><use href="#i76" x="540"/><use href="#i69" x="600"/><use href="#i64" x="660"/><use href="#i65" x="720"/><use href="#i72" x="780"/><use href="#i73" x="840"/>
+      </g>
+      <g aria-label="Save sidecar" transform="translate(570 178) scale(0.16 -0.16)">
+        <use href="#i53"/><use href="#i61" x="60"/><use href="#i76" x="120"/><use href="#i65" x="180"/><use href="#i73" x="300"/><use href="#i69" x="360"/><use href="#i64" x="420"/><use href="#i65" x="480"/><use href="#i63" x="540"/><use href="#i61" x="600"/><use href="#i72" x="660"/>
+      </g>
+    </g>
+    <g fill="#aebfcb" font-size="13">
+      <g aria-label="One album" transform="translate(226 132) scale(0.13 -0.13)">
+        <use href="#i4f"/><use href="#i6e" x="60"/><use href="#i65" x="120"/><use href="#i61" x="240"/><use href="#i6c" x="300"/><use href="#i62" x="360"/><use href="#i75" x="420"/><use href="#i6d" x="480"/>
+      </g>
+      <g aria-label="Waits for your choice" transform="translate(383 132) scale(0.13 -0.13)">
+        <use href="#i57"/><use href="#i61" x="60"/><use href="#i69" x="120"/><use href="#i74" x="180"/><use href="#i73" x="240"/><use href="#i66" x="360"/><use href="#i6f" x="420"/><use href="#i72" x="480"/><use href="#i79" x="600"/><use href="#i6f" x="660"/><use href="#i75" x="720"/><use href="#i72" x="780"/><use href="#i63" x="900"/><use href="#i68" x="960"/><use href="#i6f" x="1020"/><use href="#i69" x="1080"/><use href="#i63" x="1140"/><use href="#i65" x="1200"/>
+      </g>
+      <g aria-label="write tags" transform="translate(625 132) scale(0.13 -0.13)">
+        <use href="#i77"/><use href="#i72" x="60"/><use href="#i69" x="120"/><use href="#i74" x="180"/><use href="#i65" x="240"/><use href="#i74" x="360"/><use href="#i61" x="420"/><use href="#i67" x="480"/><use href="#i73" x="540"/>
+      </g>
+      <g aria-label="Missing sidecars" transform="translate(226 215) scale(0.13 -0.13)">
+        <use href="#i4d"/><use href="#i69" x="60"/><use href="#i73" x="120"/><use href="#i73" x="180"/><use href="#i69" x="240"/><use href="#i6e" x="300"/><use href="#i67" x="360"/><use href="#i73" x="480"/><use href="#i69" x="540"/><use href="#i64" x="600"/><use href="#i65" x="660"/><use href="#i63" x="720"/><use href="#i61" x="780"/><use href="#i72" x="840"/><use href="#i73" x="900"/>
+      </g>
+      <g aria-label="Check release matches" transform="translate(383 215) scale(0.13 -0.13)">
+        <use href="#i43"/><use href="#i68" x="60"/><use href="#i65" x="120"/><use href="#i63" x="180"/><use href="#i6b" x="240"/><use href="#i72" x="360"/><use href="#i65" x="420"/><use href="#i6c" x="480"/><use href="#i65" x="540"/><use href="#i61" x="600"/><use href="#i73" x="660"/><use href="#i65" x="720"/><use href="#i6d" x="840"/><use href="#i61" x="900"/><use href="#i74" x="960"/><use href="#i63" x="1020"/><use href="#i68" x="1080"/><use href="#i65" x="1140"/><use href="#i73" x="1200"/>
+      </g>
+      <g aria-label="Beside each album" transform="translate(570 215) scale(0.13 -0.13)">
+        <use href="#i42"/><use href="#i65" x="60"/><use href="#i73" x="120"/><use href="#i69" x="180"/><use href="#i64" x="240"/><use href="#i65" x="300"/><use href="#i65" x="420"/><use href="#i61" x="480"/><use href="#i63" x="540"/><use href="#i68" x="600"/><use href="#i61" x="720"/><use href="#i6c" x="780"/><use href="#i62" x="840"/><use href="#i75" x="900"/><use href="#i6d" x="960"/>
+      </g>
+      <g aria-label="Local preview ends here" transform="translate(345 237) scale(0.13 -0.13)">
+        <use href="#i4c"/><use href="#i6f" x="60"/><use href="#i63" x="120"/><use href="#i61" x="180"/><use href="#i6c" x="240"/><use href="#i70" x="360"/><use href="#i72" x="420"/><use href="#i65" x="480"/><use href="#i76" x="540"/><use href="#i69" x="600"/><use href="#i65" x="660"/><use href="#i77" x="720"/><use href="#i65" x="840"/><use href="#i6e" x="900"/><use href="#i64" x="960"/><use href="#i73" x="1020"/><use href="#i68" x="1140"/><use href="#i65" x="1200"/><use href="#i72" x="1260"/><use href="#i65" x="1320"/>
+      </g>
+    </g>
+    <g aria-label="--embed" fill="#7bdaef" transform="translate(570 132) scale(0.12 -0.12)">
+      <use href="#i2d"/><use href="#i2d" x="60"/><use href="#i65" x="120"/><use href="#i6d" x="180"/><use href="#i62" x="240"/><use href="#i65" x="300"/><use href="#i64" x="360"/>
+    </g>
+    <g aria-label="--dry-run" fill="#e8c08b" transform="translate(263 237) scale(0.13 -0.13)">
+      <use href="#i2d"/><use href="#i2d" x="60"/><use href="#i64" x="120"/><use href="#i72" x="180"/><use href="#i79" x="240"/><use href="#i2d" x="300"/><use href="#i72" x="360"/><use href="#i75" x="420"/><use href="#i6e" x="480"/>
+    </g>
+    <g fill="none" stroke="#587787" stroke-width="1.25">
+      <path d="M212 109h505" marker-end="url(#arrow)"/>
+      <path d="M212 192h505" marker-end="url(#arrow)"/>
+      <path d="M226 192h-17v41h44" stroke-dasharray="3 4" marker-end="url(#arrow)"/>
+      <path d="M724 109h20v36h24m-44 47h20v-47"/>
+    </g>
+    <g fill="#101319" stroke="#77c3d5" stroke-width="1.35">
+      <circle cx="226" cy="109" r="3.5"/>
+      <circle cx="383" cy="109" r="3.5"/>
+      <circle cx="570" cy="109" r="3.5"/>
+      <circle cx="226" cy="192" r="3.5"/>
+      <circle cx="383" cy="192" r="3.5"/>
+      <circle cx="570" cy="192" r="3.5"/>
+    </g>
+    <path d="M756 54h134m-134 165h134" stroke="#4a6271"/>
+    <path d="M756 219v4m12-4v3m12-3v3m12-3v4m62-4v4m12-4v3m12-3v3m12-3v4" stroke="#5f7988"/>
+    <g transform="translate(0 -30)">
+      <g fill="none" stroke="#4a6575">
+        <circle cx="843" cy="175" r="44" fill="#1d3443"/>
+        <circle cx="843" cy="175" r="36"/>
+        <circle cx="843" cy="175" r="29"/>
+        <circle cx="843" cy="175" r="21"/>
+      </g>
+      <circle cx="843" cy="175" r="9" fill="#5bd8f5"/>
+      <circle cx="843" cy="175" r="2" fill="#101319"/>
+      <rect x="759" y="132" width="77" height="85" rx="5" fill="#193443" stroke="#67b1c4" stroke-width="1.25"/>
+      <rect x="765" y="138" width="65" height="73" rx="2" fill="#01acd7"/>
+      <path d="m765 204 21-36 15 19 11-13 18 30v7h-65z" fill="#1a3c44"/>
+      <path d="m765 211 21-18 17 13 11-9 16 14z" fill="#2c676c"/>
+      <circle cx="813" cy="154" r="7" fill="#dce8df"/>
+    </g>
+    <g aria-label="Cover file" fill="#dbe8f0" transform="translate(756 244) scale(0.16 -0.16)">
+      <use href="#i43"/><use href="#i6f" x="60"/><use href="#i76" x="120"/><use href="#i65" x="180"/><use href="#i72" x="240"/><use href="#i66" x="360"/><use href="#i69" x="420"/><use href="#i6c" x="480"/><use href="#i65" x="540"/>
+    </g>
+    <g aria-hidden="true">
+      <g fill="none" stroke="#8ceeff" stroke-width="1.35">
+        <circle class="motion browser-wait" cx="383" cy="109" r="8.5"/>
+        <circle class="motion provider-wait" cx="383" cy="192" r="8.5"/>
+        <rect class="motion saved-cover" x="755" y="98" width="85" height="93" rx="8"/>
+        <rect class="motion tag-write" x="565" y="118" width="60" height="20" rx="4"/>
+        <circle class="motion preview-stop" cx="253" cy="233" r="7" stroke="#f5c77a"/>
+      </g>
+      <g stroke="#101319" stroke-width="1.2">
+        <circle class="motion browser-packet" r="4.8" fill="#8ceeff"/>
+        <circle class="motion provider-packet" r="4.8" fill="#8ceeff"/>
+        <circle class="motion preview-packet" r="4.5" fill="#f5c77a"/>
+      </g>
     </g>
   </g>
-
-  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
-    <text x="885" y="44" text-anchor="end" fill="#9fb3c2" font-size="13" letter-spacing="1.5">COV / COVER PIPELINE</text>
-    <g fill="#9fb3c2" font-size="11" letter-spacing="1.3">
-      <text x="35" y="104">BROWSER PICKER</text>
-      <text x="35" y="207">STANDALONE FETCH</text>
-    </g>
-    <g fill="#5bd8f5" font-size="16" font-weight="650">
-      <text x="35" y="131">cov open</text>
-      <text x="35" y="234">covit-rs FOLDER</text>
-    </g>
-    <text x="786" y="112" fill="#e8eaf0" font-size="15">Audio tags</text>
-    <text x="786" y="148" fill="#9fb3c2" font-size="13">via --embed</text>
-    <text x="269" y="282" fill="#5bd8f5" font-size="13">--dry-run</text>
-  </g>
-
-  <g fill="none" stroke="#496b7b" stroke-width="1.5">
-    <path d="M211 125h502" marker-end="url(#arrow)"/>
-    <path d="M211 228h502" marker-end="url(#arrow)"/>
-    <path d="M762 125h109" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
-    <path d="M224 228h-12v48h47" stroke-dasharray="3 4" marker-end="url(#arrow)"/>
-  </g>
-  <g stroke="#5bd8f5" fill="#101319" stroke-width="1.6">
-    <circle cx="224" cy="125" r="4"/>
-    <circle cx="392" cy="125" r="4"/>
-    <circle cx="603" cy="125" r="4"/>
-    <circle cx="224" cy="228" r="4"/>
-    <circle cx="392" cy="228" r="4"/>
-    <circle cx="603" cy="228" r="4"/>
-  </g>
-  <g fill="#142330" stroke="#63899a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="548" y="91" width="29" height="22" rx="3"/>
-    <path d="M549 98h27m-22 12 5-6 3 3 3-4 5 7" fill="none"/>
-    <path d="M554 195h19l4 4v15m-27-15h19l4 4v15" fill="none"/>
-    <rect x="545" y="203" width="23" height="17" rx="2"/>
-    <path d="m550 216 5-6 3 3 3-2 3 5" fill="none"/>
-  </g>
-  <use href="#sleeve" x="721" y="108"/>
-  <use href="#sleeve" x="721" y="211"/>
-  <g aria-hidden="true">
-    <g fill="none" stroke="#7be5fa" stroke-width="1.5">
-      <circle class="motion browser-wait" cx="392" cy="125" r="10"/>
-      <circle class="motion provider-wait" cx="392" cy="228" r="10"/>
-      <ellipse class="motion browser-saved" cx="745" cy="125" rx="29" ry="23"/>
-      <ellipse class="motion provider-saved" cx="745" cy="228" rx="29" ry="23"/>
-      <circle class="motion tag-write" cx="871" cy="125" r="9"/>
-      <circle class="motion preview-stop" cx="259" cy="276" r="7" stroke="#f5c77a"/>
-    </g>
-    <g stroke="#101319" stroke-width="1.5">
-      <circle class="motion browser-packet" r="5.5" fill="#8ceeff"/>
-      <circle class="motion provider-packet" r="5.5" fill="#8ceeff"/>
-      <circle class="motion preview-packet" r="5" fill="#f5c77a"/>
-    </g>
-  </g>
+  <rect x="1" y="1" width="918" height="268" rx="13" fill="none" stroke="#455c6c"/>
 </svg>
