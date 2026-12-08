@@ -1,12 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title desc">
   <title id="title">COV — Album artwork for macOS</title>
-  <desc id="desc">Cov’s palette mark and wordmark sit beside an illustration of a cover file and an audio track with embedded artwork.</desc>
+  <desc id="desc">A copy of the illustrated cover slides from its sleeve into the 01.flac artwork slot. The Cov name and static illustration stay visible.</desc>
 
   <defs>
     <clipPath id="sleeve-crop">
-      <rect x="739" y="57" width="151" height="151" rx="4"/>
+      <rect width="151" height="151" rx="4"/>
     </clipPath>
+    <g id="cover-art" clip-path="url(#sleeve-crop)">
+      <rect width="151" height="151" fill="#01acd7"/>
+      <circle cx="112" cy="38" r="18" fill="#e8eaf0"/>
+      <path d="M-14 162l71-117 39 62 25-32 45 62v25z" fill="#152835"/>
+      <path d="M-14 165l82-74 31 33 29-21 42 32v30z" fill="#214653"/>
+    </g>
   </defs>
+  <style>
+    .cover-transfer, .embedded-art { opacity: 0; }
+    .cover-transfer { animation: transfer 4.8s ease-in-out forwards; }
+    .embedded-art { animation: reveal 4.8s linear forwards; }
+    .track-badge { animation: seat 4.8s ease-out forwards; }
+
+    @keyframes transfer {
+      0%, 19% { transform: translate(788px, 103px) scale(.34); opacity: 0; }
+      25% { transform: translate(788px, 103px) scale(.34); opacity: 1; }
+      39% { transform: translate(900px, 159px) scale(.27); opacity: 1; }
+      51% { transform: translate(935px, 219px) scale(.20); opacity: 1; }
+      60% { transform: translate(969px, 223px) scale(.159); opacity: 1; }
+      61%, 100% { transform: translate(969px, 223px) scale(.159); opacity: 0; }
+    }
+    @keyframes reveal {
+      0%, 60% { opacity: 0; }
+      61%, 100% { opacity: 1; }
+    }
+    @keyframes seat {
+      0%, 60% { stroke: #4a6371; }
+      64% { stroke: #5bd8f5; }
+      80%, 100% { stroke: #56828f; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-transfer, .embedded-art { display: none; animation: none; }
+      .track-badge { animation: none; }
+    }
+  </style>
 
   <rect x="1" y="1" width="1198" height="310" rx="21" fill="#101319" stroke="#334155" stroke-width="2"/>
   <path d="M628 34v244" fill="none" stroke="#334155" stroke-width="2"/>
@@ -33,15 +67,10 @@
     <circle cx="921" cy="131" r="5" fill="#101319"/>
 
     <rect x="725" y="43" width="179" height="179" rx="10" fill="#1e2a3a" stroke="#5bd8f5" stroke-width="2"/>
-    <g clip-path="url(#sleeve-crop)">
-      <rect x="739" y="57" width="151" height="151" fill="#01acd7"/>
-      <circle cx="851" cy="95" r="18" fill="#e8eaf0"/>
-      <path d="M725 219l71-117 39 62 25-32 45 62v25z" fill="#152835"/>
-      <path d="M725 222l82-74 31 33 29-21 42 32v30z" fill="#214653"/>
-    </g>
+    <use href="#cover-art" x="739" y="57"/>
 
     <path d="M911 235h30m-8-8 8 8-8 8" fill="none" stroke="#5bd8f5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-    <rect x="953" y="205" width="186" height="60" rx="9" fill="#17232e" stroke="#4a6371" stroke-width="2"/>
+    <rect class="track-badge" x="953" y="205" width="186" height="60" rx="9" fill="#17232e" stroke="#4a6371" stroke-width="2"/>
     <g fill="none" stroke="#5bd8f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="969" y="223" width="24" height="24" rx="3"/>
       <path d="m971 243 7-7 4 4 4-3 5 6"/>
@@ -51,5 +80,10 @@
       <text x="725" y="260" fill="#b2c2cf">cover.jpg</text>
       <text x="1005" y="243" fill="#e8eaf0">01.flac</text>
     </g>
+    <use href="#cover-art" class="embedded-art" transform="translate(969 223) scale(.159)" aria-hidden="true"/>
+  </g>
+  <g class="cover-transfer" aria-hidden="true">
+    <rect x="-4" y="-4" width="159" height="159" rx="7" fill="#101319" stroke="#5bd8f5" stroke-width="5"/>
+    <use href="#cover-art"/>
   </g>
 </svg>

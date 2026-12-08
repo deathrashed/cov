@@ -1,57 +1,173 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="358" viewBox="0 0 820 358" role="img" aria-label="Cov offers an interactive browser picker and standalone provider fetching. Both can save a cover beside the album. Browser selection can also embed it. Folder dry-run stops after the local scan.">
-  <title>Interactive and standalone artwork workflows</title>
-  <desc>cov open waits for a browser selection and saves the image, with optional tag embedding. covit-rs scans for missing covers and fetches provider matches. Its dry run stops after scanning.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="310" viewBox="0 0 920 310" role="img" aria-label="Choose artwork in COV with cov open, or use covit-rs to find missing covers from providers. The interactive route can also write tags. Folder dry-run stops after the local scan.">
+  <title>Artwork routing</title>
+  <desc>The browser route pauses for a choice before saving. The provider route pauses for a match. A separate dry-run trace ends at the local preview, before a write.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M1 1L6 4L1 7" fill="none" stroke="#668b9e" stroke-width="1.2"/>
+    <pattern id="registration" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#223340"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M1 1l4 2.5L1 6" fill="none" stroke="#79bacb" stroke-width="1.1"/>
     </marker>
+    <g id="sleeve">
+      <circle cx="33" cy="17" r="16" fill="#152633" stroke="#436273"/>
+      <path d="M29 7a11 11 0 1 1 0 20m2-17a7 7 0 1 1 0 14" fill="none" stroke="#375567"/>
+      <circle cx="33" cy="17" r="3" fill="#5bd8f5"/>
+      <rect width="31" height="34" rx="3" fill="#193543" stroke="#5bd8f5"/>
+      <path d="m3 28 8-12 5 6 5-8 7 14H3z" fill="#2895ad"/>
+      <circle cx="22" cy="9" r="3" fill="#adf0fb"/>
+    </g>
   </defs>
   <style>
-    .signal { stroke-dasharray: 9 46; animation: transfer 3s linear infinite; }
-    .later { animation-delay: .65s; }
-    @keyframes transfer { from { stroke-dashoffset: 55; } to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { .signal { display: none; } }
+    /* Shared clock: browser selection, provider match, then a separate dry run. */
+    .motion {
+      opacity: 0;
+      animation-duration: 12s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .browser-packet { animation-name: browser-trip; }
+    .provider-packet { animation-name: provider-trip; }
+    .preview-packet { animation-name: preview-trip; }
+    .browser-wait { animation-name: choice-cue; }
+    .provider-wait { animation-name: match-cue; }
+    .browser-saved { animation-name: browser-saved-cue; }
+    .provider-saved { animation-name: provider-saved-cue; }
+    .tag-write { animation-name: tag-cue; }
+    .preview-stop { animation-name: preview-cue; }
+
+    @keyframes browser-trip {
+      0%, 3% { transform: translate(224px, 125px); opacity: 0; }
+      4% { transform: translate(224px, 125px); opacity: 1; }
+      12%, 26% { transform: translate(392px, 125px); opacity: 1; }
+      34% { transform: translate(603px, 125px); opacity: 1; }
+      41%, 44% { transform: translate(745px, 125px); opacity: 1; }
+      48% { transform: translate(871px, 125px); opacity: 1; }
+      50%, 100% { transform: translate(871px, 125px); opacity: 0; }
+    }
+    @keyframes provider-trip {
+      0%, 51% { transform: translate(224px, 228px); opacity: 0; }
+      52% { transform: translate(224px, 228px); opacity: 1; }
+      59%, 65% { transform: translate(392px, 228px); opacity: 1; }
+      72% { transform: translate(603px, 228px); opacity: 1; }
+      77% { transform: translate(745px, 228px); opacity: 1; }
+      81%, 100% { transform: translate(745px, 228px); opacity: 0; }
+    }
+    @keyframes preview-trip {
+      0%, 82% { transform: translate(224px, 228px); opacity: 0; }
+      83% { transform: translate(224px, 228px); opacity: 1; }
+      85% { transform: translate(212px, 228px); opacity: 1; }
+      89% { transform: translate(212px, 276px); opacity: 1; }
+      93%, 96% { transform: translate(259px, 276px); opacity: 1; }
+      99%, 100% { transform: translate(259px, 276px); opacity: 0; }
+    }
+
+    @keyframes choice-cue {
+      0%, 11%, 27%, 100% { opacity: 0; }
+      13%, 20%, 25% { opacity: .85; }
+      17%, 23% { opacity: .38; }
+    }
+    @keyframes match-cue {
+      0%, 58%, 67%, 100% { opacity: 0; }
+      60%, 65% { opacity: .85; }
+    }
+    @keyframes browser-saved-cue {
+      0%, 40%, 48%, 100% { opacity: 0; }
+      42%, 45% { opacity: .9; }
+    }
+    @keyframes provider-saved-cue {
+      0%, 76%, 82%, 100% { opacity: 0; }
+      78%, 80% { opacity: .9; }
+    }
+    @keyframes tag-cue {
+      0%, 47%, 52%, 100% { opacity: 0; }
+      49% { opacity: .9; }
+    }
+    @keyframes preview-cue {
+      0%, 92%, 100% { opacity: 0; }
+      94%, 97% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; animation: none; }
+    }
   </style>
-  <rect x="1" y="1" width="818" height="356" rx="17" fill="#101319" stroke="#334155" stroke-width="2"/>
-  <g fill="#14202a" stroke="#334155" stroke-width="1.5">
-    <rect x="20" y="20" width="780" height="139" rx="12"/>
-    <rect x="20" y="174" width="780" height="164" rx="12"/>
+
+  <rect x="1" y="1" width="918" height="308" rx="18" fill="#101319" stroke="#334155" stroke-width="2"/>
+  <path d="M210 73h674v212H210z" fill="url(#registration)" opacity=".7"/>
+  <path d="M35 66h850M35 177h850M195 80v190" stroke="#334155"/>
+  <path d="M35 66h42" stroke="#5bd8f5" stroke-width="2"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="35" y="45" fill="#e8eaf0" font-size="25" font-weight="700" letter-spacing="-.4">Artwork routing</text>
+    <g fill="#e8eaf0" font-size="18" font-weight="600">
+      <text x="224" y="110">Album path</text>
+      <text x="392" y="110">Choose in COV</text>
+      <text x="603" y="110">Save cover</text>
+      <text x="224" y="213">Scan folders</text>
+      <text x="392" y="213">Match providers</text>
+      <text x="603" y="213">Save cover</text>
+    </g>
+    <g fill="#9fb3c2" font-size="14">
+      <text x="224" y="151">File or album folder</text>
+      <text x="392" y="151">Waits for your choice</text>
+      <text x="603" y="151">Beside the album</text>
+      <text x="224" y="254">Find missing sidecars</text>
+      <text x="392" y="254">Check release matches</text>
+      <text x="603" y="254">Beside the album</text>
+      <text x="367" y="282">Local preview ends here</text>
+    </g>
   </g>
-  <g fill="#1e2a3a" stroke="#426174" stroke-width="1.5">
-    <rect x="40" y="76" width="202" height="64" rx="8"/>
-    <rect x="283" y="76" width="244" height="64" rx="8"/>
-    <rect x="568" y="76" width="212" height="64" rx="8"/>
-    <rect x="40" y="232" width="202" height="61" rx="8"/>
-    <rect x="283" y="232" width="244" height="61" rx="8"/>
-    <rect x="568" y="232" width="212" height="61" rx="8"/>
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="885" y="44" text-anchor="end" fill="#9fb3c2" font-size="13" letter-spacing="1.5">COV / COVER PIPELINE</text>
+    <g fill="#9fb3c2" font-size="11" letter-spacing="1.3">
+      <text x="35" y="104">BROWSER PICKER</text>
+      <text x="35" y="207">STANDALONE FETCH</text>
+    </g>
+    <g fill="#5bd8f5" font-size="16" font-weight="650">
+      <text x="35" y="131">cov open</text>
+      <text x="35" y="234">covit-rs FOLDER</text>
+    </g>
+    <text x="786" y="112" fill="#e8eaf0" font-size="15">Audio tags</text>
+    <text x="786" y="148" fill="#9fb3c2" font-size="13">via --embed</text>
+    <text x="269" y="282" fill="#5bd8f5" font-size="13">--dry-run</text>
   </g>
-  <g fill="none" stroke="#668b9e" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M243 108h34"/>
-    <path d="M528 108h34"/>
-    <path d="M243 262h34"/>
-    <path d="M528 262h34"/>
-    <path d="M141 295v23h22" stroke-dasharray="4 4"/>
+
+  <g fill="none" stroke="#496b7b" stroke-width="1.5">
+    <path d="M211 125h502" marker-end="url(#arrow)"/>
+    <path d="M211 228h502" marker-end="url(#arrow)"/>
+    <path d="M762 125h109" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+    <path d="M224 228h-12v48h47" stroke-dasharray="3 4" marker-end="url(#arrow)"/>
   </g>
-  <g fill="none" stroke="#5bd8f5" stroke-width="3" stroke-linecap="round">
-    <path class="signal" d="M245 108h27"/>
-    <path class="signal later" d="M530 108h27"/>
-    <path class="signal" d="M245 262h27"/>
-    <path class="signal later" d="M530 262h27"/>
+  <g stroke="#5bd8f5" fill="#101319" stroke-width="1.6">
+    <circle cx="224" cy="125" r="4"/>
+    <circle cx="392" cy="125" r="4"/>
+    <circle cx="603" cy="125" r="4"/>
+    <circle cx="224" cy="228" r="4"/>
+    <circle cx="392" cy="228" r="4"/>
+    <circle cx="603" cy="228" r="4"/>
   </g>
-  <g fill="#5bd8f5" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700">
-    <text x="40" y="56">cov open</text>
-    <text x="40" y="211">covit-rs FOLDER</text>
+  <g fill="#142330" stroke="#63899a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="548" y="91" width="29" height="22" rx="3"/>
+    <path d="M549 98h27m-22 12 5-6 3 3 3-4 5 7" fill="none"/>
+    <path d="M554 195h19l4 4v15m-27-15h19l4 4v15" fill="none"/>
+    <rect x="545" y="203" width="23" height="17" rx="2"/>
+    <path d="m550 216 5-6 3 3 3-2 3 5" fill="none"/>
   </g>
-  <g fill="#e8eaf0" font-family="system-ui, sans-serif" text-anchor="middle" font-size="24" font-weight="650">
-    <text x="141" y="117">Album path</text>
-    <text x="405" y="117">Choose in COV</text>
-    <text x="674" y="105">Save cover</text>
-    <text x="141" y="271">Find missing</text>
-    <text x="405" y="271">Match providers</text>
-    <text x="674" y="271">Save cover</text>
-  </g>
-  <g fill="#b2c2cf" font-family="system-ui, sans-serif" font-size="17">
-    <text x="674" y="126" text-anchor="middle">Optional tag embed</text>
-    <text x="173" y="323">--dry-run ends after this scan</text>
+  <use href="#sleeve" x="721" y="108"/>
+  <use href="#sleeve" x="721" y="211"/>
+  <g aria-hidden="true">
+    <g fill="none" stroke="#7be5fa" stroke-width="1.5">
+      <circle class="motion browser-wait" cx="392" cy="125" r="10"/>
+      <circle class="motion provider-wait" cx="392" cy="228" r="10"/>
+      <ellipse class="motion browser-saved" cx="745" cy="125" rx="29" ry="23"/>
+      <ellipse class="motion provider-saved" cx="745" cy="228" rx="29" ry="23"/>
+      <circle class="motion tag-write" cx="871" cy="125" r="9"/>
+      <circle class="motion preview-stop" cx="259" cy="276" r="7" stroke="#f5c77a"/>
+    </g>
+    <g stroke="#101319" stroke-width="1.5">
+      <circle class="motion browser-packet" r="5.5" fill="#8ceeff"/>
+      <circle class="motion provider-packet" r="5.5" fill="#8ceeff"/>
+      <circle class="motion preview-packet" r="5" fill="#f5c77a"/>
+    </g>
   </g>
 </svg>
