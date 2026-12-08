@@ -1,4 +1,11 @@
 #!/bin/zsh
 set -eu
 SCRIPT_DIR=${0:A:h}
-exec "$SCRIPT_DIR/cov" clipboard "$@"
+ROOT_DIR=${SCRIPT_DIR:h}
+cov_bin=${COV_BIN:-"$HOME/.local/bin/cov"}
+[[ -x "$cov_bin" ]] || cov_bin="$ROOT_DIR/target/release/cov"
+[[ -x "$cov_bin" ]] || {
+  print -u2 "ERROR: canonical cov executable not found; run $ROOT_DIR/install.sh"
+  exit 127
+}
+exec "$cov_bin" clipboard "$@"

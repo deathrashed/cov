@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Render the README comparison from two ffprobe runs on one copied FLAC."""
+"""Render the comparison from probes and artwork extracted from one copied FLAC."""
+from base64 import b64encode
 import html
 import json
 from pathlib import Path
 import shutil
+from string import Template
 import subprocess
 import tempfile
 
@@ -39,39 +41,26 @@ def capture():
             capture_output=True,
         )
         after = probe(track)
-    if before or len(after) != 1 or after[0].get("tags", {}).get("comment") != "Cover (front)":
-        raise SystemExit("Expected zero attachments before embedding and one front cover after")
-    return before, after[0]
+        if before or len(after) != 1 or after[0].get("tags", {}).get("comment") != "Cover (front)":
+            raise SystemExit("Expected zero attachments before embedding and one front cover after")
+        thumbnail = subprocess.check_output(
+            [
+                "ffmpeg", "-v", "error", "-i", track, "-map", f'0:{after[0]["index"]}',
+                "-frames:v", "1", "-vf", "scale=96:96", "-c:v", "png", "-f", "image2pipe", "-",
+            ],
+        )
+    return before, after[0], b64encode(thumbnail).decode("ascii")
 
 
 def main():
-    before, picture = capture()
+    before, picture, thumbnail = capture()
     dimensions = f'{picture["width"]} × {picture["height"]}'
     kind = html.escape(picture["tags"]["comment"])
     description = f"ffprobe found {len(before)} attached pictures before cov embed and one {dimensions} {kind} picture afterward."
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="820" height="216" viewBox="0 0 820 216" role="img" aria-labelledby="title desc">
-  <title id="title">Embedded artwork before and after</title>
-  <desc id="desc">{description}</desc>
-  <rect x="1" y="1" width="818" height="214" rx="16" fill="#101319" stroke="#334155" stroke-width="2"/>
-  <rect x="416" y="22" width="382" height="172" rx="11" fill="#17232e" stroke="#356378" stroke-width="2"/>
-  <path d="M377 109h30m-8-8 8 8-8 8" fill="none" stroke="#5bd8f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="system-ui, sans-serif">
-    <g fill="#a8c2d0" font-size="23" font-weight="650">
-      <text x="36" y="56">Before</text>
-      <text x="444" y="56">After</text>
-    </g>
-    <g fill="#e8eaf0" font-size="34" font-weight="700">
-      <text x="36" y="111">No embedded cover</text>
-      <text x="444" y="111">{kind}</text>
-    </g>
-    <g fill="#b2c2cf" font-size="21">
-      <text x="36" y="156">Attached pictures · {len(before)}</text>
-      <text x="444" y="156">Attached pictures · 1</text>
-      <text x="444" y="180">Image size · {dimensions}</text>
-    </g>
-  </g>
-</svg>
-'''
+    layout = Template((MEDIA / "embedding-proof-layout.svg").read_text(encoding="utf-8"))
+    svg = layout.substitute(
+        description=description, dimensions=dimensions, kind=kind, thumbnail=thumbnail,
+    )
     (MEDIA / "embedding-proof.svg").write_text(svg, encoding="utf-8")
     print(description)
 

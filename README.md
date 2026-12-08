@@ -165,7 +165,7 @@ cov embed "/path/to/cover.jpg" "/path/to/album" --dry-run
 
 ### <img src="https://api.iconify.design/lucide/scan-search.svg?color=%23008aa9" height="20" align="absmiddle" alt=""> Before and After
 
-On a copy of the checked-in FLAC fixture, `ffprobe` detected zero attached pictures before `cov embed` and one 256 × 256 front cover afterward. The [proof generator](assets/readme/build-embedding-proof.py) repeats the write and both probes.
+On a copy of the checked-in FLAC fixture, `ffprobe` detected zero attached pictures before `cov embed` and one 256 × 256 front cover afterward. The [proof generator](assets/readme/build-embedding-proof.py) reads the thumbnail back from that attachment.
 
 <p align="center"><img src="assets/readme/embedding-proof.svg" width="820" alt="The same FLAC fixture has zero attached pictures before embedding and one 256 by 256 front cover afterward"></p>
 
@@ -354,9 +354,11 @@ cargo test --manifest-path covit/Cargo.toml --locked
 
 Run `bash assets/build-media.sh` to reproduce the terminal captures and embedding panel. The rebuild uses Python 3, VHS, ttyd, JetBrains Mono, FFmpeg with `libwebp_anim`, FFprobe, librsvg, and ImageMagick. The [VHS tape](assets/readme/picker.tape) drives the real TUI against copies of the checked-in fixtures. The [annotation layer](assets/readme/picker-annotations.svg) adds labels to the filtered state.
 
+The annotation uses Geist with a system fallback. The routing and embedding panels use system sans-serif and monospace. The [embedding layout](assets/readme/embedding-proof-layout.svg) gets its thumbnail and dimensions from the fixture run.
+
 [Setup](docs/REPOSITORY_SETUP.md) · [Test Record](docs/TESTING.md) · [Implementation Notes](docs/IMPLEMENTATION_SUMMARY.md) · [Sources and Prior Art](docs/SOURCES_AND_PRIOR_ART.md) · [Changelog](CHANGELOG.md)
 
-<p align="center"><a href="https://github.com/oil-oil/beautify-github-readme"><img src="assets/readme/made-with-beautify.svg" width="315" alt="README made with beautify-github-readme"></a></p>
+<p align="center"><a href="https://github.com/deathrashed/agents/skills/riley-readme-forge"><img src="assets/readme/made-with-beautify.svg" width="315" alt="README made with beautify-github-readme"></a></p>
 
 <a name="license"></a>
 

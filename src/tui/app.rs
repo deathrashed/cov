@@ -801,7 +801,12 @@ mod tests {
     fn test_firstrun_clears_input_on_enter() {
         let temp = tempfile::tempdir().unwrap();
         let config_path = temp.path().join("config.toml");
-        let cfg = Config::load_with_override(Some(&config_path)).unwrap();
+        let mut cfg = Config::load_with_override(Some(&config_path)).unwrap();
+        // This test verifies the explicit first-run transition. A developer
+        // shell may legitimately export MUSIC_DIR, which Config uses as a
+        // fallback library root. Clear the resolved root so the test is
+        // deterministic and independent of the caller's environment.
+        cfg.library_root = None;
 
         let mut app = App::new(cfg).unwrap();
         assert_eq!(app.screen, Screen::FirstRun);

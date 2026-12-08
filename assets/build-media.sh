@@ -24,7 +24,18 @@ cov --config demo.toml embed 'Library/Atlas/Low Tide/cover.jpg' 'Library/Signal/
 vhs "$out/picker.tape"
 ffmpeg -hide_banner -loglevel error -i picker.mp4 -vf fps=12 \
     -c:v libwebp_anim -lossless 1 -compression_level 6 -loop 0 picker.webp
+
+# Capture the filtered view at a narrower terminal width so the crop keeps native type size.
+sed -n '/^Ctrl+o/q
+    s/^Output picker\.mp4$/Output picker-detail.mp4/
+    s/^Set Width 1740$/Set Width 1288/
+    /^Screenshot picker\.png$/d
+    p' "$out/picker.tape" > picker-detail.tape
+printf 'Hide\nCtrl+c\n' >> picker-detail.tape
+vhs picker-detail.tape
+
 rsvg-convert "$out/picker-annotations.svg" -o picker-annotations.png
-magick picker-filtered.png -background '#101319' -gravity south -extent 1740x774 \
-    picker-annotations.png -compose over -composite -define webp:lossless=true picker-annotated.webp
+magick -size 1740x514 xc:none \
+    \( picker-filtered.png -crop 1200x291+44+34 +repage \) -geometry +40+182 -composite \
+    picker-annotations.png -geometry +0+0 -composite -define webp:lossless=true picker-annotated.webp
 cp picker.webp picker.png picker-annotated.webp settings.png "$out/"

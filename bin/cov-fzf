@@ -27,7 +27,7 @@ fi
 (( $+commands[fd] )) || { print -u2 "ERROR: cov-fzf requires fd."; exit 1; }
 (( $+commands[fzf] )) || { print -u2 "ERROR: cov-fzf requires fzf."; exit 1; }
 
-cov_bin=${COV_BIN:-"$SCRIPT_DIR/cov"}
+cov_bin=${COV_BIN:-"$HOME/.local/bin/cov"}
 if [[ ! -x "$cov_bin" ]]; then
     cov_bin=${commands[cov]:-}
 fi

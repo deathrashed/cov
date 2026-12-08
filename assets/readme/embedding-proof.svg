@@ -1,22 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="216" viewBox="0 0 820 216" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="256" viewBox="0 0 920 256" role="img" aria-labelledby="title desc">
   <title id="title">Embedded artwork before and after</title>
   <desc id="desc">ffprobe found 0 attached pictures before cov embed and one 256 × 256 Cover (front) picture afterward.</desc>
-  <rect x="1" y="1" width="818" height="214" rx="16" fill="#101319" stroke="#334155" stroke-width="2"/>
-  <rect x="416" y="22" width="382" height="172" rx="11" fill="#17232e" stroke="#356378" stroke-width="2"/>
-  <path d="M377 109h30m-8-8 8 8-8 8" fill="none" stroke="#5bd8f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="system-ui, sans-serif">
-    <g fill="#a8c2d0" font-size="23" font-weight="650">
-      <text x="36" y="56">Before</text>
-      <text x="444" y="56">After</text>
-    </g>
-    <g fill="#e8eaf0" font-size="34" font-weight="700">
-      <text x="36" y="111">No embedded cover</text>
-      <text x="444" y="111">Cover (front)</text>
-    </g>
-    <g fill="#b2c2cf" font-size="21">
-      <text x="36" y="156">Attached pictures · 0</text>
-      <text x="444" y="156">Attached pictures · 1</text>
-      <text x="444" y="180">Image size · 256 × 256</text>
-    </g>
+  <defs>
+    <pattern id="sleeve-liner" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 7 7 0" fill="none" stroke="#263743" stroke-width="1"/>
+    </pattern>
+    <clipPath id="thumbnail"><rect x="557" y="114" width="84" height="84" rx="2"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="918" height="254" rx="18" fill="#101319" stroke="#334155" stroke-width="2"/>
+  <path d="M35 65h850M35 223h850" stroke="#334155"/>
+  <path d="M35 65h42" stroke="#5bd8f5" stroke-width="2"/>
+  <path d="M35 223v6m17-6v4m17-4v4m17-4v4m17-4v4m17-4v6m680-6v6m17-6v4m17-4v4m17-4v4m17-4v4m17-4v6" stroke="#546e80"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="35" y="45" fill="#e8eaf0" font-size="25" font-weight="700" letter-spacing="-.4">FLAC picture block</text>
+    <text x="169" y="160" fill="#e8eaf0" font-size="22" font-weight="650">No front cover</text>
+    <text x="714" y="160" fill="#e8eaf0" font-size="22" font-weight="650">Cover (front)</text>
   </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="885" y="44" text-anchor="end" fill="#9fb3c2" font-size="13" letter-spacing="1.2">01.FLAC / FFPROBE</text>
+    <g fill="#9fb3c2" font-size="12" letter-spacing="1.4">
+      <text x="169" y="124">BEFORE</text>
+      <text x="714" y="124">AFTER</text>
+    </g>
+    <g fill="#b8c9d6" font-size="14">
+      <text x="169" y="190">0 pictures</text>
+      <text x="714" y="190">1 picture · 256 × 256</text>
+    </g>
+    <text x="454" y="145" text-anchor="middle" fill="#5bd8f5" font-size="15">cov embed</text>
+  </g>
+  <path d="M382 160h144m-7-6 7 6-7 6" fill="none" stroke="#5bd8f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="43" y="103" width="106" height="106" rx="7" fill="url(#sleeve-liner)" stroke="#436273" stroke-dasharray="4 4"/>
+  <path d="M54 125v-11h11m62 0h11v11m0 62v11h-11m-62 0H54v-11" fill="none" stroke="#7695a6"/>
+  <circle cx="96" cy="156" r="13" fill="#101319" stroke="#63899a"/>
+  <path d="m90 162 12-12" stroke="#63899a"/>
+
+  <circle cx="646" cy="156" r="53" fill="#182632" stroke="#436273"/>
+  <g fill="none" stroke="#3c5869">
+    <circle cx="646" cy="156" r="44"/>
+    <circle cx="646" cy="156" r="35"/>
+    <circle cx="646" cy="156" r="27"/>
+  </g>
+  <circle cx="646" cy="156" r="13" fill="#5bd8f5"/>
+  <circle cx="646" cy="156" r="3" fill="#101319"/>
+  <rect x="546" y="103" width="106" height="106" rx="7" fill="#192e3a" stroke="#5bd8f5"/>
+  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAACXBIWXMAAAABAAAAAQBPJcTWAAAA2ElEQVR4nO3QQQ3AIADAQEjw72R6sIMC0id73CloOue3B3frdcDfGRQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBgUDAoGBQMCgYFg4JBwaBwAABqAwMqihZIAAAAAElFTkSuQmCC" x="557" y="114" width="84" height="84" clip-path="url(#thumbnail)"/>
 </svg>
