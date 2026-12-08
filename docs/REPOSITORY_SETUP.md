@@ -1,6 +1,6 @@
 # Repository Setup
 
-This directory is a standalone Git repository on the `rust-rewrite` branch.
+Cov's Rust toolkit is on the default `main` branch. The previous default branch is preserved as `alt`.
 
 When ready:
 

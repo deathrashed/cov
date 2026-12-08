@@ -37,7 +37,7 @@
 Build on macOS with Rust and Cargo 1.90 or later and the Xcode Command Line Tools. The checkout includes a small audio fixture for a read-only first run.
 
 ```sh
-git clone --branch rust-rewrite https://github.com/deathrashed/cov.git
+git clone https://github.com/deathrashed/cov.git
 cd cov
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
